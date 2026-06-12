@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.flex-center 工具类使用文档</title>
+  <link rel="stylesheet" href="flex-center.css" />
+  <style>
+    /* 页面基础排版（仅用于文档展示，非工具类的一部分） */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 40px 20px;
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 20px; margin: 32px 0 12px; color: #334155; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    h3 { font-size: 16px; margin: 20px 0 8px; color: #475569; }
+    p  { margin-bottom: 12px; color: #475569; }
+    code {
+      background-color: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #be185d;
+    }
+    pre {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+    }
+    th { background-color: #f8fafc; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge--blue   { background-color: #dbeafe; color: #1d4ed8; }
+    .badge--purple { background-color: #ede9fe; color: #6d28d9; }
+    .badge--green  { background-color: #dcfce7; color: #15803d; }
+  </style>
+</head>
+<body>
+
+  <h1>.flex-center 工具类使用文档</h1>
+  <p>一个基于 Flexbox 的轻量级 CSS 工具类，用于快速实现子元素的<strong>水平 + 垂直居中</strong>。</p>
+
+  <!-- ==========================================
+       1. 核心原理
+       ========================================== -->
+  <h2>1. 实现原理</h2>
+  <p>
+    <code>.flex-center</code> 的核心仅由三条 CSS 声明组成：
+  </p>
+  <pre><code>.flex-center {
+  display: flex;
+  align-items: center;      /* 交叉轴（默认垂直方向）居中 */
+  justify-content: center;  /* 主轴（默认水平方向）居中   */
+}</code></pre>
+  <p>各属性的作用如下：</p>
+  <table>
+    <thead>
+      <tr><th>属性</th><th>作用</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>display: flex</code></td>
+        <td>启用 Flex 布局</td>
+        <td>将容器变为 Flex 容器，子元素自动成为 Flex 项目</td>
+      </tr>
+      <tr>
+        <td><code>justify-content: center</code></td>
+        <td>主轴居中</td>
+        <td>默认主轴为水平方向（<code>flex-direction: row</code>），因此子元素水平居中</td>
+      </tr>
+      <tr>
+        <td><code>align-items: center</code></td>
+        <td>交叉轴居中</td>
+        <td>默认交叉轴为垂直方向，因此子元素垂直居中</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    在默认 <code>flex-direction: row</code> 的情况下，<strong>主轴 = 水平</strong>、<strong>交叉轴 = 垂直</strong>，
+    两个方向同时 <code>center</code> 即实现完美的双轴居中。
+  </p>
+
+  <!-- ==========================================
+       2. 基本用法：单子元素居中
+       ========================================== -->
+  <h2>2. 基本用法 — 单子元素居中</h2>
+  <p>最常见的场景是让一个子元素在父容器中水平且垂直居中。</p>
+  <pre><code>&lt;div class="flex-center demo-box"&gt;
+  &lt;div class="demo-item"&gt;居中&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="flex-center demo-box">
+    <div class="demo-item">居中</div>
+  </div>
+
+  <!-- ==========================================
+       3. 多个子元素的排列与换行
+       ========================================== -->
+  <h2>3. 多个子元素 — 排列与换行规则</h2>
+
+  <h3>3.1 默认行为：单行排列</h3>
+  <p>
+    默认 <code>flex-wrap: nowrap</code>，所有子元素挤在一行。
+    如果子元素总宽度超过容器宽度，它们会<strong>溢出</strong>而不会换行。
+  </p>
+  <pre><code>&lt;div class="flex-center demo-box"&gt;
+  &lt;div class="demo-item"&gt;1&lt;/div&gt;
+  &lt;div class="demo-item demo-item--alt"&gt;2&lt;/div&gt;
+  &lt;div class="demo-item"&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="flex-center demo-box">
+    <div class="demo-item">1</div>
+    <div class="demo-item demo-item--alt">2</div>
+    <div class="demo-item">3</div>
+  </div>
+
+  <h3>3.2 启用换行：flex-center--wrap</h3>
+  <p>
+    添加 <code>.flex-center--wrap</code> 修饰类后，子元素在空间不足时会<strong>自动折行</strong>，
+    每一行仍然水平居中，行与行之间垂直堆叠。
+  </p>
+  <pre><code>&lt;div class="flex-center flex-center--wrap-gap demo-box" style="max-width: 320px;"&gt;
+  &lt;div class="demo-item demo-item--sm"&gt;1&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm demo-item--alt"&gt;2&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm"&gt;3&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm demo-item--alt"&gt;4&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm"&gt;5&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm demo-item--alt"&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="flex-center flex-center--wrap-gap demo-box" style="max-width: 320px;">
+    <div class="demo-item demo-item--sm">1</div>
+    <div class="demo-item demo-item--sm demo-item--alt">2</div>
+    <div class="demo-item demo-item--sm">3</div>
+    <div class="demo-item demo-item--sm demo-item--alt">4</div>
+    <div class="demo-item demo-item--sm">5</div>
+    <div class="demo-item demo-item--sm demo-item--alt">6</div>
+  </div>
+
+  <p>换行规则总结：</p>
+  <table>
+    <thead>
+      <tr><th>属性</th><th>默认值</th><th>换行后效果</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>flex-wrap</code></td>
+        <td><code>nowrap</code>（不换行）</td>
+        <td>设为 <code>wrap</code> 后子元素按序折行，每行独立居中</td>
+      </tr>
+      <tr>
+        <td><code>align-content</code></td>
+        <td><code>stretch</code></td>
+        <td>配合 <code>align-items: center</code>，多行整体在交叉轴居中</td>
+      </tr>
+      <tr>
+        <td><code>gap</code></td>
+        <td><code>0</code></td>
+        <td>可通过 <code>.flex-center--wrap-gap</code> 或直接设置 <code>gap</code> 控制间距</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==========================================
+       4. 修饰符变体
+       ========================================== -->
+  <h2>4. 可用修饰符</h2>
+  <table>
+    <thead>
+      <tr><th>类名</th><th>附加效果</th><th>适用场景</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.flex-center--wrap</code></td>
+        <td>添加 <code>flex-wrap: wrap</code></td>
+        <td>子元素数量多、需要自动折行</td>
+      </tr>
+      <tr>
+        <td><code>.flex-center--wrap-gap</code></td>
+        <td>添加 <code>flex-wrap: wrap</code> + <code>gap: 16px</code></td>
+        <td>折行且需要统一间距</td>
+      </tr>
+      <tr>
+        <td><code>.flex-center--column</code></td>
+        <td>添加 <code>flex-direction: column</code></td>
+        <td>垂直排列、左右居中（如竖向导航、表单）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==========================================
+       5. 列方向示例
+       ========================================== -->
+  <h2>5. 列方向居中 — flex-center--column</h2>
+  <p>
+    当 <code>flex-direction</code> 变为 <code>column</code> 时，主轴和交叉轴互换：
+    <code>justify-content: center</code> 控制垂直居中，<code>align-items: center</code> 控制水平居中。
+  </p>
+  <pre><code>&lt;div class="flex-center flex-center--column demo-box" style="min-height: 300px;"&gt;
+  &lt;div class="demo-item demo-item--sm"&gt;A&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm demo-item--alt"&gt;B&lt;/div&gt;
+  &lt;div class="demo-item demo-item--sm"&gt;C&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="flex-center flex-center--column demo-box" style="min-height: 300px;">
+    <div class="demo-item demo-item--sm">A</div>
+    <div class="demo-item demo-item--sm demo-item--alt">B</div>
+    <div class="demo-item demo-item--sm">C</div>
+  </div>
+
+  <!-- ==========================================
+       6. 完整 CSS 参考
+       ========================================== -->
+  <h2>6. 完整 CSS 参考</h2>
+  <pre><code>/* 核心工具类 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 修饰符：允许换行 */
+.flex-center--wrap {
+  flex-wrap: wrap;
+}
+
+/* 修饰符：换行 + 间距 */
+.flex-center--wrap-gap {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* 修饰符：列方向 */
+.flex-center--column {
+  flex-direction: column;
+}</code></pre>
+
+  <!-- ==========================================
+       7. 注意事项
+       ========================================== -->
+  <h2>7. 注意事项</h2>
+  <ul style="padding-left: 20px; color: #475569;">
+    <li style="margin-bottom: 8px;">
+      容器需要有<strong>明确的高度</strong>（如 <code>height</code>、<code>min-height</code> 或 <code>100vh</code>），
+      垂直居中才有参照。如果容器高度由内容撑开，<code>align-items: center</code> 不会产生视觉效果。
+    </li>
+    <li style="margin-bottom: 8px;">
+      默认 <code>flex-wrap: nowrap</code> 不会换行；多个子元素总宽度超出容器时会溢出，
+      务必按需添加 <code>.flex-center--wrap</code>。
+    </li>
+    <li style="margin-bottom: 8px;">
+      <code>gap</code> 属性（CSS Gap for Flexbox）在现代浏览器中广泛支持（Chrome 84+、Firefox 63+、Safari 14.1+），
+      如需兼容更旧浏览器可用 <code>margin</code> 替代。
+    </li>
+    <li style="margin-bottom: 8px;">
+      该工具类可以与任何其他布局类组合使用，不会冲突。只需确保父元素上没有覆盖
+      <code>display</code>、<code>align-items</code> 或 <code>justify-content</code> 的声明。
+    </li>
+  </ul>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ============================================
+   .flex-center 工具类
+   用途：使容器内的子元素在水平和垂直方向同时居中
+   实现原理：Flexbox + align-items + justify-content
+   ============================================ */
+
+/* --- 核心工具类 --- */
+.flex-center {
+  display: flex;
+  align-items: center;      /* 垂直居中（交叉轴） */
+  justify-content: center;  /* 水平居中（主轴）   */
+}
+
+/* --- 可选修饰符 --- */
+
+/* 允许子元素换行（当一行放不下时自动折行） */
+.flex-center--wrap {
+  flex-wrap: wrap;
+}
+
+/* 换行后，各行在交叉轴上均匀分布 */
+.flex-center--wrap-gap {
+  flex-wrap: wrap;
+  gap: 16px;                /* 子元素之间的间距 */
+}
+
+/* 子元素沿列方向排列并居中 */
+.flex-center--column {
+  flex-direction: column;
+}
+
+/* ============================================
+   以下为演示页面专用样式，与工具类本身无关
+   ============================================ */
+
+/* 演示区块 */
+.demo-box {
+  width: 100%;
+  min-height: 200px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  margin-bottom: 24px;
+}
+
+/* 演示子元素 */
+.demo-item {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-item--sm {
+  width: 60px;
+  height: 60px;
+  font-size: 12px;
+}
+
+.demo-item--alt {
+  background-color: #8b5cf6;
+}
